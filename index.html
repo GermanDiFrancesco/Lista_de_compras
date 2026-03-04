@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>compras_to_do</title>
+
+    <!-- Alternativa liviana a Bootstrap: Pico.css -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css"
+    />
+    <link rel="stylesheet" href="./assets/css/styles.css" />
+  </head>
+  <body>
+    <header class="container app-header">
+      <div class="header-row">
+        <hgroup>
+          <h1>compras_to_do</h1>
+          <p>Gestioná tu despensa de forma simple.</p>
+        </hgroup>
+        <button type="button" id="drawer-open-btn" class="drawer-open-btn" aria-label="Abrir panel">
+          +
+        </button>
+      </div>
+    </header>
+
+    <!-- Drawer overlay -->
+    <div id="drawer-overlay" class="drawer-overlay" hidden></div>
+
+    <!-- Side drawer -->
+    <aside id="side-drawer" class="side-drawer" aria-label="Panel de gestión" hidden>
+      <div class="drawer-header">
+        <h2>Panel</h2>
+        <button type="button" id="drawer-close-btn" class="drawer-close-btn" aria-label="Cerrar panel">×</button>
+      </div>
+
+      <div class="drawer-body">
+        <section class="drawer-section">
+          <h3>Agregar item</h3>
+          <form id="item-form" class="grid-form">
+            <label for="item-name">
+              Nombre del item
+              <input id="item-name" name="itemName" type="text" placeholder="Ej: Arroz" required />
+            </label>
+            <label for="item-category-select">
+              Categoría
+              <select id="item-category-select" name="itemCategory">
+                <option value="">Sin categoría</option>
+              </select>
+            </label>
+            <label for="item-units">
+              Unidades
+              <input id="item-units" name="itemUnits" type="number" inputmode="numeric" min="1" step="1" value="1" required />
+            </label>
+            <button type="submit" id="add-item-btn">Agregar item</button>
+          </form>
+        </section>
+
+        <hr />
+
+        <section class="drawer-section">
+          <h3>Nueva categoría</h3>
+          <form id="category-form" class="category-form">
+            <label for="new-category-name">
+              Nombre
+              <input id="new-category-name" name="newCategoryName" type="text" placeholder="Ej: Limpieza" required />
+            </label>
+            <button type="submit" id="add-category-btn" class="secondary">Crear categoría</button>
+          </form>
+        </section>
+
+        <hr />
+
+        <section class="drawer-section">
+          <h3>Importar .txt</h3>
+          <div class="import-section">
+            <fieldset class="import-mode-group">
+              <label>
+                <input type="radio" name="import-mode" id="import-mode-merge" value="merge" checked />
+                Combinar con datos actuales
+              </label>
+              <label>
+                <input type="radio" name="import-mode" id="import-mode-replace" value="replace" />
+                Reemplazar datos actuales
+              </label>
+            </fieldset>
+            <label for="import-file">
+              Seleccionar archivo
+              <input id="import-file" type="file" accept=".txt,text/plain" />
+            </label>
+          </div>
+        </section>
+      </div>
+    </aside>
+
+    <main class="container">
+      <section aria-labelledby="inventario-title" class="card-section">
+        <div class="section-header">
+          <h2 id="inventario-title">Inventario</h2>
+          <button type="button" id="start-inventory-btn">Iniciar toma</button>
+        </div>
+
+        <div id="inventory-list" class="inventory-list" aria-live="polite">
+          <p class="empty-state">Aún no hay items cargados.</p>
+        </div>
+      </section>
+
+      <section aria-labelledby="datos-title" class="card-section">
+        <h2 id="datos-title">Datos</h2>
+        <button type="button" id="export-btn">Exportar .txt</button>
+      </section>
+    </main>
+
+    <dialog id="inventory-modal">
+      <article>
+        <header class="modal-header">
+          <button aria-label="Cerrar" rel="prev" id="close-modal-btn"></button>
+          <hgroup>
+            <h3>Toma de inventario</h3>
+            <p id="inventory-progress" class="inventory-progress"></p>
+          </hgroup>
+        </header>
+
+        <div id="inventory-step" class="inventory-step">
+          <p class="empty-state">Cuando agregues items, aparecerán aquí.</p>
+        </div>
+
+        <footer class="step-actions" id="inventory-step-actions" hidden>
+          <button type="button" class="btn-no" id="inventory-no-btn">No hay</button>
+          <div class="step-yes-group">
+            <input
+              id="step-units-input"
+              type="number"
+              inputmode="numeric"
+              min="1"
+              step="1"
+              value="1"
+              aria-label="Unidades disponibles"
+            />
+            <button type="button" class="btn-yes" id="inventory-yes-btn">Hay</button>
+          </div>
+        </footer>
+      </article>
+    </dialog>
+
+    <script src="./assets/js/app.js"></script>
+  </body>
+</html>
